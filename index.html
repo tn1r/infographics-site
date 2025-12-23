@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Инфографика на языке программирования — генератор диаграмм</title>
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Plotly.js (работает на GitHub Pages) -->
+  <script src="https://cdn.jsdelivr.net/npm/plotly.js-dist@3.3.1/plotly.min.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__logo">📊</div>
+        <div class="brand__text">
+          <div class="brand__title">Инфографика на языке программирования</div>
+          <div class="brand__subtitle">Генератор диаграмм (5 типов) — веб-версия</div>
+        </div>
+      </div>
+
+      <a class="vk" href="https://vk.ru/obnalobnalov" target="_blank" rel="noreferrer">
+        Мой VK
+      </a>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card">
+      <h2 class="card__title">1) Выбери тип диаграммы</h2>
+
+      <div class="controls">
+        <label class="field">
+          <span class="field__label">Тип диаграммы</span>
+          <select id="chartType" class="field__control">
+            <option value="line">Линейная</option>
+            <option value="bar">Столбчатая</option>
+            <option value="hist">Гистограмма</option>
+            <option value="pie">Круговая</option>
+            <option value="treemap">Treemap (диаграмма дерева)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Заголовок</span>
+          <input id="chartTitle" class="field__control" type="text" placeholder="Например: Продажи по месяцам" />
+        </label>
+      </div>
+
+      <h2 class="card__title">2) Введи данные</h2>
+
+      <div id="help" class="help"></div>
+
+      <label class="field">
+        <span class="field__label">Данные (каждая строка — отдельное значение)</span>
+        <textarea id="dataInput" class="field__control textarea" spellcheck="false"></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="btnBuild" class="btn btn--primary">Построить диаграмму</button>
+        <button id="btnDemo" class="btn">Демо-данные</button>
+        <button id="btnClear" class="btn btn--ghost">Очистить</button>
+      </div>
+
+      <div id="error" class="error" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card__title">3) Результат</h2>
+      <div id="chart" class="chart"></div>
+
+      <div class="note">
+        Подсказка: диаграммы интерактивные — можно наводить мышкой, приближать, сохранять картинку.
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="footer__line">Гамза Я.A.</div>
+        <div class="footer__line">при поддержке Шлома С.Н.</div>
+        <div class="footer__line">2025 г.</div>
+      </div>
+
+      <div class="footer__right">
+        <a href="https://vk.ru/obnalobnalov" target="_blank" rel="noreferrer">https://vk.ru/obnalobnalov</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
